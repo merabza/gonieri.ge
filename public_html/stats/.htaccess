@@ -1,0 +1,7 @@
+AuthName "gonieri.ge statistics"
+AuthType Basic
+AuthUserFile /home/gonieri/.stats-htpasswd
+require valid-user
+<Files .stats-htpasswd>
+deny from all
+</Files>

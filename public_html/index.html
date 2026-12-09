@@ -1,66 +1,159 @@
-<!DOCTYPE HTML>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ka">
 <head>
-	<title>TITLE</title>
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta charset="UTF-8">
-	
-	
-	<!-- Font -->
-	
-	<link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700%7CPoppins:400,500" rel="stylesheet">
-	
-	
-	<link href="common-css/ionicons.css" rel="stylesheet">
-	
-	
-	<link rel="stylesheet" href="common-css/jquery.classycountdown.css" />
-		
-	<link href="05-comming-soon/css/styles.css" rel="stylesheet">
-	
-	<link href="05-comming-soon/css/responsive.css" rel="stylesheet">
-	
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>გონიერი — ქართული ტექსტების საძიებო სისტემა</title>
+	<meta name="description" content="საძიებო სისტემა, რომელიც ქართულ ტექსტებზეა მორგებული. საიტი მალე გაიხსნება.">
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+	<style>
+		:root {
+			--ink: #121212;
+			--muted: #4A4E55;
+			--letter: #80858C;
+			--line: #E3E4E7;
+			--marker: #FFD43B;
+		}
+
+		* { box-sizing: border-box; }
+
+		body {
+			margin: 0;
+			background: #FFFFFF;
+			color: var(--ink);
+			font-family: 'Noto Sans Georgian', 'Segoe UI', system-ui, sans-serif;
+		}
+
+		.page {
+			min-height: 100vh;
+			display: flex;
+			flex-direction: column;
+		}
+
+		header {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			padding: 28px clamp(20px, 4vw, 56px);
+		}
+
+		.brand {
+			font-size: 22px;
+			font-weight: 800;
+			letter-spacing: -0.01em;
+		}
+
+		.domain {
+			font-size: 15px;
+			color: #5B5F66;
+		}
+
+		main {
+			flex: 1;
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: center;
+			gap: clamp(40px, 5vw, 80px);
+			padding: 16px clamp(20px, 4vw, 56px) 64px;
+		}
+
+		.intro {
+			flex: 1 1 340px;
+			max-width: 500px;
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 22px;
+		}
+
+		.badge {
+			display: inline-flex;
+			align-items: center;
+			height: 32px;
+			padding: 0 12px;
+			border-radius: 6px;
+			background: var(--marker);
+			font-size: 15px;
+			font-weight: 700;
+		}
+
+		h1 {
+			margin: 0;
+			font-size: clamp(34px, 4.2vw, 54px);
+			line-height: 1.15;
+			font-weight: 800;
+			letter-spacing: -0.015em;
+			text-wrap: balance;
+		}
+
+		.intro p {
+			margin: 0;
+			font-size: clamp(17px, 1.5vw, 19px);
+			line-height: 1.6;
+			color: var(--muted);
+			text-wrap: pretty;
+		}
+
+		/* ასოების ბადე: ჰორიზონტალურად „გონიერი“, ვერტიკალურად „ძიება“ */
+		.grid {
+			flex: 0 1 560px;
+			padding: 14px;
+			border: 1px solid var(--line);
+			border-radius: 24px;
+			display: grid;
+			grid-template-columns: repeat(9, minmax(0, 1fr));
+			font-size: clamp(17px, 2.1vw, 27px);
+			line-height: 1;
+		}
+
+		.grid span {
+			aspect-ratio: 1;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: var(--letter);
+			font-weight: 500;
+		}
+
+		.grid .h { background: var(--marker); color: var(--ink); font-weight: 800; }
+		.grid .v { background: var(--ink); color: #FFFFFF; font-weight: 800; }
+		.grid .h-start { border-radius: 12px 0 0 12px; }
+		.grid .h-end { border-radius: 0 12px 12px 0; }
+		.grid .v-start { border-radius: 12px 12px 0 0; }
+		.grid .v-end { border-radius: 0 0 12px 12px; }
+	</style>
 </head>
 <body>
-	
-	<div class="main-area-wrapper">
-		<div class="main-area center-text" style="background-image:url(images/countdown-5-1600x900.jpg);">
-			
-			<div class="display-table">
-				<div class="display-table-cell">
-					
-					<h1 class="title"><b>Comming Soon</b></h1>
-					<p class="desc font-white">Our website is currently undergoing scheduled maintenance.
-						We Should be back shortly. Thank you for your patience.</p>
-					
-<!--
-					<div id="normal-countdown" data-date="2018/01/01"></div>
-					
-					<a class="notify-btn" href="#"><b>NOTIFY US</b></a>
+	<div class="page">
+		<header>
+			<span class="brand">გონიერი</span>
+			<span class="domain">gonieri.ge</span>
+		</header>
 
-					<ul class="social-btn">
-						<li class="list-heading">Follow us for update</li>
-						<li><a href="#"><i class="ion-social-facebook"></i></a></li>
-						<li><a href="#"><i class="ion-social-twitter"></i></a></li>
-						<li><a href="#"><i class="ion-social-googleplus"></i></a></li>
-						<li><a href="#"><i class="ion-social-instagram-outline"></i></a></li>
-						<li><a href="#"><i class="ion-social-pinterest"></i></a></li>
-					</ul>
-	-->				
-				</div><!-- display-table -->
-			</div><!-- display-table-cell -->
-		</div><!-- main-area -->
-	</div><!-- main-area-wrapper -->
-	
-	
-	<!-- SCIPTS -->
-	
-	<script src="common-js/jquery-3.1.1.min.js"></script>
-	
-	<script src="common-js/jquery.countdown.min.js"></script>
-	
-	<script src="common-js/scripts.js"></script>
-	
+		<main>
+			<div class="intro">
+				<span class="badge">მალე</span>
+				<h1>ქართული ტექსტის გონიერი ძიება</h1>
+				<p>საძიებო სისტემა, რომელიც ქართულ ტექსტებზეა მორგებული. საიტი მალე გაიხსნება.</p>
+			</div>
+
+			<div class="grid" aria-hidden="true">
+				<span>ქ</span><span>ლ</span><span>ჭ</span><span>ა</span><span>ტ</span><span>ს</span><span>მ</span><span>ყ</span><span>ფ</span>
+				<span>ხ</span><span>თ</span><span>უ</span><span>შ</span><span>ზ</span><span class="v v-start">ძ</span><span>ღ</span><span>ო</span><span>ჯ</span>
+				<span>დ</span><span>ც</span><span>ე</span><span>კ</span><span>წ</span><span class="v">ი</span><span>პ</span><span>ჰ</span><span>ნ</span>
+				<span>ჟ</span><span class="h h-start">გ</span><span class="h">ო</span><span class="h">ნ</span><span class="h">ი</span><span class="h">ე</span><span class="h">რ</span><span class="h h-end">ი</span><span>ვ</span>
+				<span>ს</span><span>ჩ</span><span>ა</span><span>ყ</span><span>ლ</span><span class="v">ბ</span><span>ქ</span><span>თ</span><span>მ</span>
+				<span>ფ</span><span>უ</span><span>ღ</span><span>ხ</span><span>დ</span><span class="v v-end">ა</span><span>შ</span><span>ჭ</span><span>ე</span>
+				<span>ტ</span><span>ზ</span><span>ჯ</span><span>ო</span><span>წ</span><span>კ</span><span>ც</span><span>ბ</span><span>რ</span>
+			</div>
+		</main>
+	</div>
 </body>
 </html>
